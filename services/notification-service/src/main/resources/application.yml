@@ -1,0 +1,26 @@
+server:
+  port: ${SERVER_PORT:${NOTIFICATION_SERVICE_PORT:8085}}
+
+spring:
+  application:
+    name: notification-service
+
+  datasource:
+    url: ${NOTIFICATION_DB_URL:${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${NOTIFICATION_DB_NAME:eventhub_notifications}}}
+    username: ${NOTIFICATION_DB_USERNAME:${DB_USERNAME}}
+    password: ${NOTIFICATION_DB_PASSWORD:${DB_PASSWORD}}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: ${MANAGEMENT_HEALTH_SHOW_DETAILS:always}
