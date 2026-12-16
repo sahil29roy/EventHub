@@ -1,0 +1,26 @@
+server:
+  port: ${SERVER_PORT:${EVENT_SERVICE_PORT:8082}}
+
+spring:
+  application:
+    name: event-service
+
+  datasource:
+    url: ${EVENT_DB_URL:${DB_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${EVENT_DB_NAME:eventhub_events}}}
+    username: ${EVENT_DB_USERNAME:${DB_USERNAME}}
+    password: ${EVENT_DB_PASSWORD:${DB_PASSWORD}}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: ${MANAGEMENT_HEALTH_SHOW_DETAILS:always}
