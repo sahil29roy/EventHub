@@ -2,7 +2,7 @@
 
 EventHub is a microservices-based event management and ticket booking platform built with **Java 21** and **Spring Boot**.
 
-This repository currently contains the foundational monorepo structure, five independently runnable Spring Boot microservices, and the Docker-based PostgreSQL database-per-service infrastructure. Domain entities, business logic, inter-service communication, API Gateway routing, and Service Discovery are intentionally left for subsequent phases.
+This repository contains the monorepo foundation for five Spring Boot microservices, Docker-based PostgreSQL database-per-service infrastructure, and the complete **User Service** (`user-service`) implementation providing identity, JWT authentication, refresh token rotation, RBAC authorization, and user profile management. Other microservices (`event-service`, `booking-service`, `payment-service`, `notification-service`), API Gateway routing, and Service Discovery remain at their foundational setup stage.
 
 ---
 
@@ -12,7 +12,8 @@ This repository currently contains the foundational monorepo structure, five ind
 |---|---|
 | Language | Java 21 |
 | Framework | Spring Boot 4.2.0 (`spring-boot-starter-parent`) |
-| Starters | Spring Web MVC, Spring Boot Actuator, Spring Data JPA |
+| Starters | Spring Web MVC, Spring Security, Spring Boot Actuator, Spring Data JPA, Validation, Flyway |
+| Security & Docs | JJWT (`0.13.0`), BCrypt, Springdoc OpenAPI / Swagger UI (`3.3.0`) |
 | Build Tool | Maven Wrapper (`mvnw` / `mvnw.cmd`) |
 | Database | PostgreSQL (`postgres:17-alpine`) |
 | Database Driver | PostgreSQL JDBC Driver (`org.postgresql:postgresql`) |
@@ -116,6 +117,10 @@ Key environment variables:
 | `DB_PORT` | Database port used by Spring Boot | `5432` |
 | `DB_USERNAME` | JDBC username used by Spring Boot | `eventhub` |
 | `DB_PASSWORD` | JDBC password used by Spring Boot | *(required)* |
+| `JWT_SECRET` | HS256 signing secret for `user-service` (>= 32 bytes) | *(required)* |
+| `JWT_ACCESS_EXPIRATION_MS` | Access token lifetime in ms | `900000` |
+| `JWT_REFRESH_EXPIRATION_MS` | Refresh token lifetime in ms | `604800000` |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Initial administrator bootstrap credentials | *(optional)* |
 
 ---
 
@@ -192,3 +197,7 @@ Once running, verify each service through its Spring Boot Actuator health endpoi
 - [System Architecture](docs/architecture/system-architecture.md)
 - [Database Architecture](docs/database/database-architecture.md)
 - [Local Development Guide](docs/setup/local-development.md)
+- [User Service Architecture](docs/user-service/user-service-architecture.md)
+- [User Service Authentication Flow](docs/user-service/authentication-flow.md)
+- [User Service API Documentation](docs/user-service/api-documentation.md)
+- [User Service Database Schema](docs/user-service/database-schema.md)
